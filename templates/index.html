@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-powered company intelligence platform. Enter any company URL to extract contact info, core services, target customers, and a personalised outreach message.">
+    <title>Company Intelligence | AI Enrichment Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="scene-bg" aria-hidden="true">
+      <div class="grid-plane"></div>
+      <div class="signal-line signal-line-a"></div>
+      <div class="signal-line signal-line-b"></div>
+    </div>
+
+    <main class="app-shell">
+      <div class="workspace">
+        <header class="hero">
+          <div class="hero-left">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7.5 4.25v8.5L12 20l-7.5-4.25v-8.5L12 3z" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M8.4 9.1h7.2M8.4 12h7.2M8.4 14.9h4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="hero-text">
+              <p class="eyebrow">Enrichment Console</p>
+              <h1>Company Intelligence</h1>
+              <p class="subtitle">Live B2B signal extraction for company websites</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <div class="live-pill" aria-label="System online">
+              <span></span>
+              Online
+            </div>
+            <button id="loadResults" class="secondary-button" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/></svg>
+              Show Results
+            </button>
+          </div>
+        </header>
+
+        <section class="signal-panel" aria-label="Dashboard metrics">
+          <div class="metric-tile">
+            <span class="metric-label">Sources</span>
+            <strong>4 pages</strong>
+            <span class="metric-bar"><i style="width: 76%"></i></span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Signals</span>
+            <strong>Contact + AI</strong>
+            <span class="metric-bar"><i style="width: 64%"></i></span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Output</span>
+            <strong>JSON ready</strong>
+            <span class="metric-bar"><i style="width: 88%"></i></span>
+          </div>
+        </section>
+
+        <section class="input-panel" role="search" aria-label="Company URL enrichment">
+          <input
+            id="websiteName"
+            class="name-input"
+            type="text"
+            placeholder="Website name"
+            autocomplete="organization"
+            spellcheck="false"
+            aria-label="Website name"
+          >
+          <span class="url-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </span>
+          <input
+            id="companyUrl"
+            class="url-input"
+            type="url"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Company website URL"
+          >
+          <button id="enrichButton" class="enrich-button" type="button">
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 10-13h-7l0-7z"/></svg>
+            </span>
+            Analyze
+          </button>
+        </section>
+
+        <div class="status-bar" aria-live="polite" aria-label="Enrichment status">
+          <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+          <div id="progressSteps" class="progress-steps hidden">
+            <span class="step" id="step1"><span class="step-dot"></span>Fetching pages</span>
+            <span class="step" id="step2"><span class="step-dot"></span>Analyzing content</span>
+            <span class="step" id="step3"><span class="step-dot"></span>Generating insights</span>
+            <span class="step" id="step4"><span class="step-dot"></span>Done</span>
+          </div>
+          <span id="statusText" class="status-text">Ready</span>
+        </div>
+
+        <div id="resultsWrapper" class="hidden">
+          <div class="results-header">
+            <span class="results-label">Results</span>
+            <span id="resultsCount" class="results-count"></span>
+          </div>
+          <section id="results" class="results-grid" aria-label="Enrichment results"></section>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast-container" role="status" aria-live="polite"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
