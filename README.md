@@ -2,6 +2,8 @@
 
 AI-powered company enrichment app built with Flask, SQLite, BeautifulSoup, Requests, and Groq.
 
+live link - https://company-enrichment-ai-haaz.onrender.com/
+
 ## Features
 
 - Accepts company website URLs.
